@@ -36,6 +36,10 @@ function fsbhoa_lighting_get_schedules() {
             foreach ($schedule->spans as $span) {
                 $span->days_of_week = json_decode($span->days_of_week, true);
             }
+            $bh = fsbhoa_lighting_bh_settings()[ (int) $schedule->id ] ?? null;
+            $schedule->follow_business_hours = $bh !== null;
+            $schedule->bh_before = $bh['before'] ?? 30;
+            $schedule->bh_after  = $bh['after'] ?? 15;
         }
     }
     return new WP_REST_Response($schedules, 200);
@@ -88,6 +92,7 @@ function fsbhoa_lighting_create_or_update_schedule(WP_REST_Request $request) {
             }
         }
         $wpdb->query('COMMIT');
+        fsbhoa_lighting_bh_save($schedule_id, !empty($params['follow_business_hours']), $params['bh_before'] ?? 30, $params['bh_after'] ?? 15);
         fsbhoa_lighting_trigger_go_service_sync();
         return new WP_REST_Response(['message' => 'Schedule saved successfully.'], 200);
     } catch (Exception $e) {
@@ -112,6 +117,7 @@ function fsbhoa_lighting_delete_schedule(WP_REST_Request $request) {
         if(false === $wpdb->delete($spans_table, ['schedule_id' => $schedule_id])) throw new Exception($wpdb->last_error);
         if(false === $wpdb->delete( $schedules_table, [ 'id' => $schedule_id ] )) throw new Exception($wpdb->last_error);
         $wpdb->query('COMMIT');
+        fsbhoa_lighting_bh_save($schedule_id, false, 0, 0);
         fsbhoa_lighting_trigger_go_service_sync();
         return new WP_REST_Response( [ 'message' => 'Schedule deleted successfully.' ], 200 );
     } catch (Exception $e) {

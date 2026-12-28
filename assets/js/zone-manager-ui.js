@@ -226,6 +226,18 @@ function renderScheduleForm(formContainer, listContainer, addNewBtn, schedule = 
                     <td><input type="text" name="schedule_name" value="${escapeHTML(schedule.schedule_name || '')}" class="regular-text" required></td>
                 </tr>
                 <tr>
+                    <th scope="row">Follow Business Hours</th>
+                    <td>
+                        <label><input type="checkbox" name="follow_business_hours" ${schedule.follow_business_hours ? 'checked' : ''}>
+                            Use the opening hours from the access control system (holidays included)</label>
+                        <div style="margin-top: 8px;">
+                            Lights on <input type="number" name="bh_before" min="0" max="240" step="5" value="${schedule.bh_before ?? 30}" style="width: 5em;"> minutes before opening,
+                            off <input type="number" name="bh_after" min="0" max="240" step="5" value="${schedule.bh_after ?? 15}" style="width: 5em;"> minutes after closing.
+                        </div>
+                        <p class="description">When this is on, the time spans below are only used for days the access control system can't answer for.</p>
+                    </td>
+                </tr>
+                <tr>
                     <th scope="row" style="vertical-align: top; padding-top: 15px;">
                         Time Spans
                         <div style="font-weight: normal; font-style: italic; color: #666; margin-top: 8px; font-size: 0.85em; line-height: 1.4; border-left: 3px solid #ffb900; padding-left: 8px;">

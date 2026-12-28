@@ -395,7 +395,10 @@ function fsbhoa_lighting_get_full_config() {
     if ($error) {
         return new WP_REST_Response(['message' => 'Database error fetching config: ' . $error], 500);
     }
-    
+
+    // "Follow Business Hours" schedules: times from access control for the next 7 days (includes/business-hours.php)
+    $config_data['schedules'] = fsbhoa_lighting_bh_apply($config_data['schedules']);
+
     return new WP_REST_Response($config_data, 200);
 }
 

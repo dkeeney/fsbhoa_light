@@ -17,6 +17,7 @@ defined( 'ABSPATH' ) or die( 'Unauthorized Access' );
 require_once plugin_dir_path( __FILE__ ) . 'includes/shortcodes.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/actions-configuration.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/actions-schedules.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/business-hours.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/actions-monitor.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/admin-settings.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/api-routes.php';
@@ -119,7 +120,7 @@ function fsbhoa_lighting_enqueue_scripts() {
         wp_enqueue_script( 
             'fsbhoa-zone-manager-ui', 
             plugin_dir_url( __FILE__ ) . 'assets/js/zone-manager-ui.js', 
-            array(), '1.2.2', true 
+            array(), '1.2.3', true 
         );
         
         // 2. Register the new Map file
@@ -134,7 +135,7 @@ function fsbhoa_lighting_enqueue_scripts() {
             'fsbhoa-zone-manager', 
             plugin_dir_url( __FILE__ ) . 'assets/js/zone-manager.js', 
             array('jquery', 'fsbhoa-zone-manager-ui', 'fsbhoa-zone-manager-map'), 
-            '1.2.0', true 
+            '1.2.1', true 
         );
         
         // 4. Pass data to the main script

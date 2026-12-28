@@ -438,6 +438,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 const data = {
                     schedule_id: e.target.querySelector('[name="schedule_id"]').value,
                     schedule_name: e.target.querySelector('[name="schedule_name"]').value,
+                    follow_business_hours: e.target.querySelector('[name="follow_business_hours"]').checked,
+                    bh_before: parseInt(e.target.querySelector('[name="bh_before"]').value, 10) || 0,
+                    bh_after: parseInt(e.target.querySelector('[name="bh_after"]').value, 10) || 0,
                     spans: []
                 };
                 let validationError = null;
